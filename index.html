@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitation</title>
+
+<style>
+
+/* BODY */
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #d4b483, #f5e6c8);
+}
+
+/* COUNTDOWN */
+#countdown {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #1a1a1a;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 60px;
+    z-index: 100;
+}
+
+/* WRAPPER */
+.wrapper {
+    display: none;
+    max-width: 380px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* CARD */
+.container {
+    background: #f5e6c8;
+    border: 5px solid #caa55d;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* TEXT */
+h1 { font-size: 16px; }
+h2 { font-size: 14px; }
+
+.title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #5a3e1b;
+}
+
+.theme {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.subtitle {
+    font-style: italic;
+}
+
+p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* IMAGE */
+img {
+    width: 100%;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+/* SURPRISE BUTTON */
+.surprise-btn {
+    margin-top: 15px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(45deg, #caa55d, #b8954f);
+    color: white;
+    font-size: 14px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* POPUP CARD */
+#popup {
+    position: fixed;
+    bottom: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 320px;
+    background: #f5e6c8;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    transition: 0.4s;
+}
+
+/* SHOW POPUP */
+#popup.show {
+    bottom: 30px;
+}
+
+/* TITLE */
+.popup-title {
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #5a3e1b;
+}
+
+/* TEXT */
+.popup-text {
+    font-style: italic;
+    font-size: 14px;
+}
+.petal {
+    position: fixed;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    background: pink;
+    border-radius: 50%;
+    opacity: 0.7;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="countdown">3</div>
+
+<div class="wrapper" id="app">
+
+    <div class="container">
+
+        <h1>Baldwin Women’s Methodist College</h1>
+        <h5>Department of Computer Applications</h5>
+
+        <div class="title">BCA Batch 2023-26</div>
+
+        <p class="subtitle">Conducting a Value Education</p>
+
+        <div class="theme">HUMANITY BEYOND AI</div>
+
+        <h2 id="welcomeText">Hearty Welcome</h2>
+
+        <p>
+            Join us for a journey of wisdom & values  
+            
+        </p>
+
+        <img src="ai.png">
+
+        <p>
+            Step into a journey of creativity, emotions, and human values  
+            that go beyond technology.
+        </p>
+
+        <p>
+    <b>Venue:</b> MG Hall <br>
+    <b>Date:</b> 02-May-2026
+</p>
+
+
+        <p><i>Together, let’s embrace innovation while preserving humanity.</i></p>
+
+        <!-- BUTTON -->
+        <button class="surprise-btn" onclick="showPopup()"> Click </button>
+
+    </div>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup">
+    <img id="popupImage" src="group.jpeg" style="width:100%; border-radius:12px; margin-top:10px; display:none;">
+    <div class="popup-title">🌸 Thought for the Day</div>
+    <div class="popup-text" id="popupText"></div>
+</div>
+
+<script>
+
+/* COUNTDOWN */
+let count = 3;
+let interval = setInterval(()=>{
+    count--;
+    document.getElementById("countdown").innerText = count;
+
+    if(count === 0){
+        clearInterval(interval);
+        document.getElementById("countdown").style.display = "none";
+        document.getElementById("app").style.display = "block";
+    }
+},1000);
+
+/* FIXED WELCOME TEXT */
+document.getElementById("welcomeText").innerText = "Hearty Welcome";
+
+/* THOUGHTS */
+let thoughts = [
+"May your day be filled with peace and beautiful moments 🌸",
+"You are appreciated more than you know 💖",
+"Your presence brings warmth and happiness 🌷",
+"You make the world better just by being you 🌼",
+"May today bring you gentle smiles 🌿",
+"You deserve happiness in every moment 🌹",
+"Your kindness creates beautiful memories 💫",
+"May your day be filled with calm, happiness, and gentle smiles 🌷",
+"You are valued, appreciated, and truly special 💖",
+"Every new day is a chance to feel joy and spread kindness 🌞",
+"Your presence makes the world a little brighter ✨",
+"Believe in yourself — you are capable of beautiful things 🌼",
+"May today bring you peace in your heart and light in your soul 🌿",
+"A small smile can create a big difference 😊",
+"You deserve all the happiness that comes your way 🌹",
+"Let today be filled with positivity and quiet moments of joy 💫",
+"Your kindness leaves a mark that never fades 🤍",
+"Every moment holds a new reason to be grateful 🌸",
+"You are stronger than you think and more wonderful than you know 💕",
+"May your day unfold with unexpected happiness 🌈",
+"You bring warmth and positivity wherever you go 🌻",
+"Today is a gift — cherish every little moment 🎁"
+];
+
+function showPopup(){
+    document.getElementById("popup").classList.add("show");
+
+    document.getElementById("popupText").innerText =
+    thoughts[Math.floor(Math.random()*thoughts.length)];
+
+    // SHOW IMAGE
+    document.getElementById("popupImage").style.display = "block";
+}
+
+/* CLOSE ON TAP OUTSIDE */
+document.body.addEventListener("click", function(e){
+    if(!e.target.closest(".surprise-btn") && !e.target.closest("#popup")){
+        document.getElementById("popup").classList.remove("show");
+    }
+});
+
+function createPetal(){
+    let petal = document.createElement("div");
+    petal.className = "petal";
+    petal.style.left = Math.random()*100 + "vw";
+    petal.style.animationDuration = (Math.random()*5 + 5) + "s";
+    document.body.appendChild(petal);
+
+    setTimeout(()=>{ petal.remove(); }, 8000);
+}
+
+setInterval(createPetal, 500);
+
+document.body.addEventListener("click", function(e){
+    if(!e.target.closest(".surprise-btn") && !e.target.closest("#popup")){
+        document.getElementById("popup").classList.remove("show");
+
+        // HIDE IMAGE AGAIN
+        document.getElementById("popupImage").style.display = "none";
+    }
+});
+
+</script>
+
+</body>
+</html>

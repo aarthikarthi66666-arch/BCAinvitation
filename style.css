@@ -1,0 +1,148 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #d4b483, #f5e6c8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px;
+}
+
+/* COUNTDOWN */
+#countdown {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #1a1a1a;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 60px;
+    z-index: 100;
+}
+
+/* MAIN WRAPPER */
+.wrapper {
+    display: none;
+    flex-direction: column; /* MOBILE STACK */
+    width: 100%;
+    max-width: 380px;
+    gap: 15px;
+}
+
+/* INVITATION CARD */
+.container {
+    width: 100%;
+    background: #f5e6c8;
+    border: 5px solid #caa55d;
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* TEXT */
+h1 { font-size: 16px; }
+h2 { font-size: 14px; }
+
+.title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #5a3e1b;
+    margin: 8px 0;
+}
+
+.theme {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.subtitle {
+    font-style: italic;
+    font-size: 13px;
+}
+
+p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+/* IMAGE */
+img {
+    width: 100%;
+    border-radius: 12px;
+    margin: 10px 0;
+}
+
+/* THOUGHT PANEL */
+.side {
+    width: 100%;
+    max-height: 180px;
+    overflow-y: auto;
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* THOUGHT TEXT */
+.thought-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #5a3e1b;
+    font-size: 14px;
+}
+
+.thought {
+    font-style: italic;
+    font-size: 13px;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 12px;
+    padding: 8px 14px;
+    border: none;
+    background: #caa55d;
+    color: white;
+    border-radius: 15px;
+    font-size: 13px;
+}
+
+/* POPUP */
+#popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%) scale(0);
+    width: 85%;
+    max-width: 280px;
+    background: white;
+    padding: 18px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+    z-index: 200;
+}
+
+/* FADE */
+.fade {
+    animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
